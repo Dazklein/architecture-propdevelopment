@@ -1,0 +1,58 @@
+﻿apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ib-specialists
+  namespace: default
+subjects:
+  - kind: ServiceAccount
+    name: ib-specialist
+    apiGroup: ""
+roleRef:
+  kind: Role
+  name: ib-specialists-roleS
+  apiGroup: ""
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: developers
+  namespace: default
+subjects:
+  - kind: ServiceAccount
+    name: developer
+    apiGroup: ""
+roleRef:
+  kind: Role
+  name: developers-role
+  apiGroup: ""
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: operational-engineers
+  namespace: default
+subjects:
+  - kind: ServiceAccount
+    name: operational-engineer
+    apiGroup: ""
+roleRef:
+  kind: Role
+  name: operational-engineers-role
+  apiGroup: ""
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: dev-opses
+  namespace: default
+subjects:
+  - kind: ServiceAccount
+    name: dev-ops
+    apiGroup: ""
+roleRef:
+  kind: Role
+  name: dev-ops-role
+  apiGroup: ""
